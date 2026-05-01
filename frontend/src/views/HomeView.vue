@@ -1,9 +1,8 @@
 <script setup lang="ts">
-// import TheWelcome from '../components/TheWelcome.vue'
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, h } from 'vue'
 import type { DataTableColumns } from 'naive-ui'
-import { NButton, NDataTable } from 'naive-ui'
-import { h } from 'vue'
+import { NButton, NDataTable, NFlex, NModal, NForm, NFormItem, NInput } from 'naive-ui'
+import NewEntry from '../components/NewEntry.vue';
 
 interface Contact {
   FirstName: string
@@ -22,30 +21,30 @@ function createColumns({
   return [
     {
       title: 'First Name',
-      key: 'FirstName'
+      key: 'first_name'
     },
     {
       title: 'Last Name',
-      key: 'LastName'
+      key: 'last_name'
     },
     {
       title: 'Address',
-      key: 'Address'
+      key: 'street'
     },
     {
       title: 'City',
-      key: 'City'
+      key: 'city'
     },
     {
       title: 'State',
-      key: 'State'
+      key: 'state'
     },
     {
       title: 'Zip',
-      key: 'Zip'
+      key: 'zip'
     },
     {
-      title: 'Action',
+      title: 'Actions',
       key: 'actions',
       render(row) {
         return h(
@@ -63,37 +62,6 @@ function createColumns({
   ]
 }
 
-// const data: Contact[] = [
-//   { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
-//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-//   { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
-//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-//   { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
-//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-//   { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
-//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-//   { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
-//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-//   { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
-//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-//   { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
-//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-//   { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
-//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-//   { FirstName: 'Alice', LastName: 'Johnson', Address: '789 Oak St', City: 'Sometown', State: 'TX', Zip: '11223' }
-// ]
-
-// const message = useMessage()
 const columns = createColumns({
   delete(row: Contact) {
     
@@ -101,10 +69,28 @@ const columns = createColumns({
 })
 const pagination = false as const
 
-
 const data = ref<Contact[]>([])
 
-onMounted(async () => {
+const showModal = ref(false)
+
+const fields = [
+  { name: 'FirstName', label: 'First Name' },
+  { name: 'LastName', label: 'Last Name' },
+  { name: 'Address', label: 'Address' },
+  { name: 'City', label: 'City' },
+  { name: 'State', label: 'State' },
+  { name: 'Zip', label: 'Zip Code' }
+]
+
+function openModal() {
+  showModal.value = true
+}
+function closeModal() {
+  showModal.value = false
+  // Optionally reset form fields here
+}
+
+async function loadData() {
   try {
     const res = await fetch('http://localhost:3000/contacts')
     const result = await res.json()
@@ -116,11 +102,43 @@ onMounted(async () => {
   } catch (err) {
     console.error('Fetch error:', err)
   }
+}
+
+async function submitForm(newEntryData: Record<string, string>) {
+  try {
+    const response = await fetch('http://localhost:3000/contacts', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(newEntryData)
+    });
+    const resp = await response.json();
+    console.log('Response:', resp);
+    if (response.ok && resp.newItem) {
+      data.value.push(resp.newItem)
+    } else {
+      console.error('API error:', resp);
+    }
+  } catch (error) {
+    console.error('Error submitting form:', error);
+  }
+  closeModal();
+  
+}
+
+onMounted(() => {
+  loadData()
 })
 </script>
 
 <template #default>
-  <main> 
+  <main>
+    <n-flex justify="space-between" align="center">
+      <h1 style="margin-bottom: auto;">Address Book</h1>
+      <n-button type="primary" @click="openModal" style="margin-bottom: 16px;">New Entry</n-button>
+      <new-entry :show="showModal" @update:show="showModal = $event" @submit="submitForm" :fields="fields" />
+    </n-flex>
     <n-data-table :columns="columns" :data="data" :pagination="pagination" :bordered="false" :max-height="600" virtual-scroll/>
   </main>
 </template>

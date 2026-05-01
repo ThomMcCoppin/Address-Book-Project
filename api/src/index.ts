@@ -29,6 +29,24 @@ app.get('/contacts', async (req, res) => {
   }
 });
 
+app.post('/contacts', async (req, res) => {
+  try {
+    const { FirstName, LastName, Street, City, State, Zip } = req.body;
+    const [result] = await pool.query(
+      'INSERT INTO contacts (first_name, last_name, street, city, state, zip) VALUES (?, ?, ?, ?, ?, ?)',
+      [FirstName, LastName, Street, City, State, Zip]
+    );
+    res.json({ message: 'Contact added', newItem: { id: (result as any).insertId, first_name: FirstName, last_name: LastName, street: Street, city: City, state: State, zip: Zip } });
+  } catch (err: Error | unknown) {
+    if (err instanceof Error) {
+      console.log('Database error:', err);
+      res.status(500).json({ error: 'Database error', details: err.message });
+    } else {
+      res.status(500).json({ error: 'Unknown error' });
+    }
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
