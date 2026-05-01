@@ -29,7 +29,7 @@ function submitForm() {
 </script>
 
 <template>
-  <n-modal v-model:show="props.show" preset="dialog" title="Edit Entry" style="width: 400px;">
+  <n-modal :show="props.show" @update:show="emit('update:show', $event)" preset="dialog" title="Edit Entry" style="width: 400px;">
     <n-form :model="localContact" label-placement="top">
       <n-form-item label="First Name">
         <n-input v-model:value="localContact.first_name" placeholder="First Name" />

@@ -34,7 +34,7 @@ function submitForm() {
 </script>
 
 <template>
-    <n-modal v-model:show="props.show" preset="dialog" title="Add New Entry" style="width: 400px;">
+    <n-modal :show="props.show" @update:show="emit('update:show', $event)" preset="dialog" title="Add New Entry" style="width: 400px;">
         <n-form :model="form" label-placement="top">
             <n-form-item v-for="field in props.fields" :key="field.name" :label="field.label">
                 <n-input v-model:value="form[field.name]" :placeholder="field.label" :type="field.type || 'text'" />
