@@ -47,6 +47,25 @@ app.post('/contacts', async (req, res) => {
   }
 });
 
+app.put('/contacts/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { first_name, last_name, street, city, state, zip } = req.body;
+    await pool.query(
+      'UPDATE contacts SET first_name = ?, last_name = ?, street = ?, city = ?, state = ?, zip = ? WHERE id = ?',
+      [first_name, last_name, street, city, state, zip, id]
+    );
+    res.json({ message: 'Contact updated', updatedItem: { id, first_name, last_name, street, city, state, zip } });
+  } catch (err: Error | unknown) {
+    if (err instanceof Error) {
+      console.log('Database error:', err);
+      res.status(500).json({ error: 'Database error', details: err.message });
+    } else {
+      res.status(500).json({ error: 'Unknown error' });
+    }
+  }
+});
+
 app.delete('/contacts/:id', async (req, res) => {
   try {
     const { id } = req.params;
