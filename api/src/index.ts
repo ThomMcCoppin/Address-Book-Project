@@ -47,6 +47,21 @@ app.post('/contacts', async (req, res) => {
   }
 });
 
+app.delete('/contacts/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    await pool.query('DELETE FROM contacts WHERE id = ?', [id]);
+    res.json({ message: 'Contact deleted' });
+  } catch (err: Error | unknown) {
+    if (err instanceof Error) {
+      console.log('Database error:', err);
+      res.status(500).json({ error: 'Database error', details: err.message });
+    } else {
+      res.status(500).json({ error: 'Unknown error' });
+    }
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });

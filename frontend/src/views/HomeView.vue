@@ -5,6 +5,7 @@ import { NButton, NDataTable, NFlex, NModal, NForm, NFormItem, NInput } from 'na
 import NewEntry from '../components/NewEntry.vue';
 
 interface Contact {
+  id?: number
   FirstName: string
   LastName: string
   Address: string
@@ -12,6 +13,22 @@ interface Contact {
   State: string
   Zip: string
 }
+
+const data = ref<Contact[]>([])
+const showModal = ref(false)
+const fields = [
+  { name: 'FirstName', label: 'First Name' },
+  { name: 'LastName', label: 'Last Name' },
+  { name: 'Address', label: 'Address' },
+  { name: 'City', label: 'City' },
+  { name: 'State', label: 'State' },
+  { name: 'Zip', label: 'Zip Code' }
+]
+const columns = createColumns({
+  delete(row: Contact) {
+    deleteRow(row)
+  }
+})
 
 function createColumns({
   delete: deleteRow
@@ -62,32 +79,11 @@ function createColumns({
   ]
 }
 
-const columns = createColumns({
-  delete(row: Contact) {
-    
-  }
-})
-const pagination = false as const
-
-const data = ref<Contact[]>([])
-
-const showModal = ref(false)
-
-const fields = [
-  { name: 'FirstName', label: 'First Name' },
-  { name: 'LastName', label: 'Last Name' },
-  { name: 'Address', label: 'Address' },
-  { name: 'City', label: 'City' },
-  { name: 'State', label: 'State' },
-  { name: 'Zip', label: 'Zip Code' }
-]
-
 function openModal() {
   showModal.value = true
 }
 function closeModal() {
   showModal.value = false
-  // Optionally reset form fields here
 }
 
 async function loadData() {
@@ -124,7 +120,22 @@ async function submitForm(newEntryData: Record<string, string>) {
     console.error('Error submitting form:', error);
   }
   closeModal();
-  
+}
+
+async function deleteRow(row: Contact) {
+  try {
+    const response = await fetch(`http://localhost:3000/contacts/${row.id}`, {
+      method: 'DELETE'
+    });
+    if (response.ok) {
+      data.value = data.value.filter(contact => contact.id !== row.id)
+    } else {
+      const resp = await response.json();
+      console.error('API error:', resp);
+    }
+  } catch (error) {
+    console.error('Error deleting contact:', error);
+  }
 }
 
 onMounted(() => {
@@ -139,7 +150,7 @@ onMounted(() => {
       <n-button type="primary" @click="openModal" style="margin-bottom: 16px;">New Entry</n-button>
       <new-entry :show="showModal" @update:show="showModal = $event" @submit="submitForm" :fields="fields" />
     </n-flex>
-    <n-data-table :columns="columns" :data="data" :pagination="pagination" :bordered="false" :max-height="600" virtual-scroll/>
+    <n-data-table :columns="columns" :data="data" :pagination="false" :bordered="false" :max-height="600" virtual-scroll/>
   </main>
 </template>
 
