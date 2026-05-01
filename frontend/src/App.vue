@@ -1,29 +1,42 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/HelloWorld.vue'
+import { NButton, NFlex } from 'naive-ui'
+// import HelloWorld from './components/HelloWorld.vue'
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-
-      <nav>
+  <!-- <header> -->
+    <!-- <div class="wrapper"> -->
+      <n-flex justfy="space-between" align="center">
+        <h1 style="margin-bottom: auto;">Address Book</h1>
+        <n-button type="primary" style="margin-left: auto;">New Entry</n-button>
+      </n-flex>
+      <!-- <h1>Address Book</h1> -->
+      <!-- push button to the right -->
+      <!-- <n-button type="primary" style="margin-left: auto;">New Entry</n-button> -->
+      <!-- <nav>
         <RouterLink to="/">Home</RouterLink>
         <RouterLink to="/about">About</RouterLink>
-      </nav>
-    </div>
-  </header>
+      </nav> -->
+    <!-- </div> -->
+  <!-- </header> -->
 
-  <RouterView />
+  <Suspense>
+    <template #fallback>
+      <div>Loading...</div>
+    </template> 
+    <RouterView />
+  </Suspense>
 </template>
 
 <style scoped>
+
 header {
+  width: 100%;
   line-height: 1.5;
-  max-height: 100vh;
+  background: var(--color-background, #fff);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  padding: 1rem 0;
 }
 
 .logo {
@@ -62,22 +75,18 @@ nav a:first-of-type {
     place-items: center;
     padding-right: calc(var(--section-gap) / 2);
   }
-
   .logo {
     margin: 0 2rem 0 0;
   }
-
   header .wrapper {
     display: flex;
     place-items: flex-start;
     flex-wrap: wrap;
   }
-
   nav {
     text-align: left;
     margin-left: -1rem;
     font-size: 1rem;
-
     padding: 1rem 0;
     margin-top: 1rem;
   }
