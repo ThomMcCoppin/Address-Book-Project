@@ -32,10 +32,8 @@ describe('NewEntry', () => {
         props: { show: true, fields },
         attachTo: document.body
     })
-    // await wrapper.find('.n-modal-container').exists()
     await nextTick()
     const input = document.body.querySelector('input[placeholder="First Name"]')
-    // console.log('Input element:', input)
     expect(input).not.toBeNull()
     input.value = 'Alice'
     input.dispatchEvent(new Event('input'))

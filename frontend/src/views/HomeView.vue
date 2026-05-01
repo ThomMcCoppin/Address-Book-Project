@@ -127,7 +127,6 @@ async function submitForm(newEntryData: Record<string, string>) {
       body: JSON.stringify(newEntryData)
     });
     const resp = await response.json();
-    console.log('Response:', resp);
     if (response.ok && resp.newItem) {
       data.value.push(resp.newItem)
     } else {
@@ -149,12 +148,9 @@ async function updateRow(editEntryData: Record<string, string>) {
       body: JSON.stringify(editEntryData)
     });
     const resp = await response.json();
-    console.log('Response:', resp);
     if (response.ok && resp.updatedItem) {
-      console.log('data:', data.value[1])
       resp.updatedItem.id = Number(resp.updatedItem.id);
       const index = data.value.findIndex(contact => contact.id === resp.updatedItem.id);
-      console.log('Index found:', index)
       if (index !== -1) {
         data.value[index] = resp.updatedItem;
       }

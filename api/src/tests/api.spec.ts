@@ -34,7 +34,7 @@ describe('API Endpoints', () => {
     const contact = res.body.newItem
     expect(contact.first_name).toBe('Test')
   })
-  
+
   it ('PUT /contacts/:id should update a contact', async () => {
     const newContact = {
         FirstName: 'Update',

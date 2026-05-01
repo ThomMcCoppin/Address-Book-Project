@@ -23,9 +23,8 @@ function closeModal() {
   emit('update:show', false)
 }
 const submitForm = () => {
-    console.log('Submitting form')
     emit('submit', { ...localContact.value })
-    // closeModal()
+    closeModal()
 }
 </script>
 

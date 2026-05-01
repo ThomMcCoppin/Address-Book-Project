@@ -11,9 +11,7 @@ app.use(cors()); // enable all cors, can switch to per route later.
 
 app.get('/contacts', async (req, res) => {
   try {
-    console.log('Received request for /contacts');
     const [rows] = await pool.query('SELECT * FROM contacts');
-    console.log('Database query result:', rows);
     if (Array.isArray(rows)) {
       res.json({ message: 'contacts', data: rows });
     } else {
@@ -21,7 +19,6 @@ app.get('/contacts', async (req, res) => {
     }
   } catch (err: Error | unknown) {
     if (err instanceof Error) {
-      console.log('Database error:', err);
       res.status(500).json({ error: 'Database error', details: err.message });
     } else {
       res.status(500).json({ error: 'Unknown error' });
@@ -39,7 +36,6 @@ app.post('/contacts', async (req, res) => {
     res.json({ message: 'Contact added', newItem: { id: (result as any).insertId, first_name: FirstName, last_name: LastName, street: Street, city: City, state: State, zip: Zip } });
   } catch (err: Error | unknown) {
     if (err instanceof Error) {
-      console.log('Database error:', err);
       res.status(500).json({ error: 'Database error', details: err.message });
     } else {
       res.status(500).json({ error: 'Unknown error' });
@@ -58,7 +54,6 @@ app.put('/contacts/:id', async (req, res) => {
     res.json({ message: 'Contact updated', updatedItem: { id, first_name, last_name, street, city, state, zip } });
   } catch (err: Error | unknown) {
     if (err instanceof Error) {
-      console.log('Database error:', err);
       res.status(500).json({ error: 'Database error', details: err.message });
     } else {
       res.status(500).json({ error: 'Unknown error' });
@@ -73,7 +68,6 @@ app.delete('/contacts/:id', async (req, res) => {
     res.json({ message: 'Contact deleted' });
   } catch (err: Error | unknown) {
     if (err instanceof Error) {
-      console.log('Database error:', err);
       res.status(500).json({ error: 'Database error', details: err.message });
     } else {
       res.status(500).json({ error: 'Unknown error' });
