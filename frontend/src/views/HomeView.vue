@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // import TheWelcome from '../components/TheWelcome.vue'
+import { ref, onMounted } from 'vue'
 import type { DataTableColumns } from 'naive-ui'
 import { NButton, NDataTable } from 'naive-ui'
 import { h } from 'vue'
@@ -62,35 +63,35 @@ function createColumns({
   ]
 }
 
-const data: Contact[] = [
-  { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
-  { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-  { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
-  { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-  { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
-  { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-  { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
-  { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-  { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-  { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
-  { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-  { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-  { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-  { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
-  { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-  { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-  { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-  { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
-  { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-  { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-  { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-  { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
-  { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-  { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-  { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-  { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
-  { FirstName: 'Alice', LastName: 'Johnson', Address: '789 Oak St', City: 'Sometown', State: 'TX', Zip: '11223' }
-]
+// const data: Contact[] = [
+//   { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
+//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
+//   { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
+//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
+//   { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
+//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
+//   { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
+//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
+//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
+//   { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
+//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
+//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
+//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
+//   { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
+//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
+//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
+//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
+//   { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
+//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
+//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
+//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
+//   { FirstName: 'John', LastName: 'Doe', Address: '123 Main St', City: 'Anytown', State: 'CA', Zip: '12345' },
+//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
+//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
+//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
+//   { FirstName: 'Jane', LastName: 'Smith', Address: '456 Elm St', City: 'Othertown', State: 'NY', Zip: '67890' },
+//   { FirstName: 'Alice', LastName: 'Johnson', Address: '789 Oak St', City: 'Sometown', State: 'TX', Zip: '11223' }
+// ]
 
 // const message = useMessage()
 const columns = createColumns({
@@ -100,9 +101,22 @@ const columns = createColumns({
 })
 const pagination = false as const
 
-const res = await fetch('http://localhost:3000/api/hello');
-const test = await res.json();
-console.log(test);
+
+const data = ref<Contact[]>([])
+
+onMounted(async () => {
+  try {
+    const res = await fetch('http://localhost:3000/contacts')
+    const result = await res.json()
+    if (res.ok && result.data) {
+      data.value = result.data
+    } else {
+      console.error('API error:', result)
+    }
+  } catch (err) {
+    console.error('Fetch error:', err)
+  }
+})
 </script>
 
 <template #default>

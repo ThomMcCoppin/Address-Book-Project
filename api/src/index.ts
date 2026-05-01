@@ -9,16 +9,19 @@ app.use(express.json());
 app.use(cors()); // enable all cors, can switch to per route later.
 
 
-app.get('/api/hello', async (req, res) => {
+app.get('/contacts', async (req, res) => {
   try {
-    const [rows] = await pool.query('SELECT NOW() as now');
-    if (rows && Array.isArray(rows) && rows.length > 0) {
-      res.json({ message: 'Hello from backend', dbTime: rows[0] });
+    console.log('Received request for /contacts');
+    const [rows] = await pool.query('SELECT * FROM contacts');
+    console.log('Database query result:', rows);
+    if (Array.isArray(rows)) {
+      res.json({ message: 'contacts', data: rows });
     } else {
       res.status(500).json({ error: 'No data returned from database' });
     }
   } catch (err: Error | unknown) {
     if (err instanceof Error) {
+      console.log('Database error:', err);
       res.status(500).json({ error: 'Database error', details: err.message });
     } else {
       res.status(500).json({ error: 'Unknown error' });
