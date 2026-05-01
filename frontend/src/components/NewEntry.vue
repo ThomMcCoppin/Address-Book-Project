@@ -27,7 +27,7 @@ watch(() => props.show, (val) => {
 function closeModal() {
     emit('update:show', false)
 }
-function submitForm() {
+const submitForm = () => {
     emit('submit', { ...form.value })
     closeModal()
 }

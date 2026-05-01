@@ -22,9 +22,10 @@ watch(
 function closeModal() {
   emit('update:show', false)
 }
-function submitForm() {
-  emit('submit', { ...localContact.value })
-  closeModal()
+const submitForm = () => {
+    console.log('Submitting form')
+    emit('submit', { ...localContact.value })
+    // closeModal()
 }
 </script>
 
